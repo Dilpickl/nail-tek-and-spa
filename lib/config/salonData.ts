@@ -109,6 +109,10 @@ export interface Testimonial {
 
 export const business = {
   name: "Nail Tek & Spa",
+  /** Public site origin — canonical URLs, sitemap, and structured data. Update when moving to a custom domain. */
+  url: "https://nail-tek-and-spa.vercel.app",
+  /** Map pin (from the Google Maps embed) — used in structured data. */
+  geo: { latitude: 42.175276, longitude: -88.335073 },
   tagline: "Premium nail care at refreshing prices",
   /** Location line used in the header under the salon name. */
   locationLabel: "Algonquin, IL",

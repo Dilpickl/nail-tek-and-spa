@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 
 import { business, serviceCategories } from "@/lib/config/salonData";
 import { ServiceList } from "@/components/sections/ServiceList";
+import { faqJsonLd, faqs, JsonLd, seoFacts } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Services & Pricing",
-  description: `Explore the full menu of services at ${business.name}.`,
+  title: "Nail Salon Prices & Services in Algonquin, IL",
+  description: `Full price list at ${business.name} in Algonquin: pedicures from $${seoFacts.pediFrom}, manicures from $${seoFacts.maniFrom}, gel, acrylic, dip powder, waxing from $${seoFacts.waxFrom}, and eyelash extensions. Walk-ins welcome.`,
+  alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {
@@ -38,6 +40,25 @@ export default function ServicesPage() {
         </div>
       </section>
       <ServiceList />
+      <section aria-labelledby="faq" className="border-t border-line bg-cream">
+        <div className="container max-w-3xl py-14 md:py-20">
+          <h2 id="faq" className="text-[34px] font-normal leading-none text-ink lg:text-[46px]">
+            Good to <i className="font-normal text-rose">know.</i>
+          </h2>
+          <div className="mt-8 divide-y divide-line border-y border-line">
+            {faqs.map((faq) => (
+              <details key={faq.q} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-ink">
+                  <h3>{faq.q}</h3>
+                  <span aria-hidden className="text-xl text-rose transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 text-ink-muted">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+        <JsonLd data={faqJsonLd()} />
+      </section>
     </>
   );
 }

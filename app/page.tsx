@@ -8,13 +8,14 @@ import { NailArt } from "@/components/home/NailArt";
 import { ReviewsSection } from "@/components/home/ReviewsSection";
 import { Careers } from "@/components/sections/Careers";
 import { business } from "@/lib/config/salonData";
+import { seoFacts } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: {
-    absolute: `${business.name} | Nail Salon, Waxing & Lashes in Algonquin, IL`,
+    absolute: `Nail Salon in Algonquin, IL | ${business.name} · Walk-ins Welcome`,
   },
-  description:
-    "Family-owned nail salon on Randall Road in Algonquin, IL. Custom nail art, spa pedicures, no-chip manicures, waxing, brows and lashes. Book online or call (847) 458-4560. Walk-ins welcome.",
+  description: `Family-owned nail salon in Algonquin, IL. Pedicures from $${seoFacts.pediFrom}, manicures from $${seoFacts.maniFrom}, gel, acrylic, dip and custom nail art. ${seoFacts.openLine}, walk-ins welcome. Book online or call ${business.phone}.`,
+  alternates: { canonical: "/" },
 };
 
 export default function HomePage() {
