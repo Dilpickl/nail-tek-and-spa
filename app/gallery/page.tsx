@@ -7,8 +7,9 @@ import { NAIL_ART_SERVICE_ID } from "@/lib/booking/service-utils";
 import { business, galleryImages } from "@/lib/config/salonData";
 
 export const metadata: Metadata = {
-  title: "Gallery",
-  description: `Browse custom nail art and manicures from ${business.name} in Algonquin.`,
+  title: "Nail Art Gallery in Algonquin, IL",
+  description: `${galleryImages.length} real nail designs done at ${business.name} in Algonquin, IL: holiday sets, French tips, glitter, cat-eye and hand-painted art. Bring a photo and we'll recreate it.`,
+  alternates: { canonical: "/gallery" },
 };
 
 const bookLook = `/book?service=${NAIL_ART_SERVICE_ID}`;

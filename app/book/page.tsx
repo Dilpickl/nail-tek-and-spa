@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 
-import { getServiceById } from "@/lib/config/salonData";
+import { business, getServiceById } from "@/lib/config/salonData";
 import { needsNailArtBase } from "@/lib/booking/service-utils";
 import { getActiveTechnicians } from "@/lib/booking/technicians";
 import { BookingFlow } from "@/components/booking/BookingFlow";
 
 export const metadata: Metadata = {
-  title: "Book an Appointment",
+  title: "Book a Nail Appointment Online in Algonquin, IL",
+  description: `Book a manicure, pedicure, nail art, waxing or lash appointment at ${business.name} in Algonquin, IL. Pick your service, technician and time online. Walk-ins welcome too.`,
+  // One canonical for every /book?service=…&rwg_token=… variant (Reserve with Google links).
+  alternates: { canonical: "/book" },
 };
 
 export default async function BookPage({

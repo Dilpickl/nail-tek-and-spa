@@ -51,7 +51,7 @@ export function Hero() {
       <div className="container grid gap-10 pb-16 pt-8 md:pt-12 lg:grid-cols-[400px_1fr] lg:gap-14 lg:pb-20 lg:pt-14">
         <div>
           <p className="nt-fi nt-line flex items-center gap-3.5 text-xs uppercase tracking-[0.3em] text-ink-muted before:h-px before:w-9 before:bg-ink before:content-['']">
-            The Lookbook · Randall Road
+            Nail salon · {business.locationLabel}
           </p>
 
           <AnimatedTitle

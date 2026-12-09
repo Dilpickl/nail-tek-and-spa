@@ -5,6 +5,7 @@ import { Bodoni_Moda, Cormorant_Garamond, Inter, Manrope } from "next/font/googl
 import { SiteTracker } from "@/components/analytics/SiteTracker";
 import { business } from "@/lib/config/salonData";
 import { SiteChrome } from "@/components/layout/SiteChrome";
+import { JsonLd, salonJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 const sans = Inter({
@@ -36,11 +37,12 @@ const body = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(business.url),
   title: {
     default: `${business.name} — ${business.tagline}`,
     template: `%s | ${business.name}`,
   },
-  description: business.shortDescription,
+  description: business.footerDescription,
   applicationName: business.name,
   appleWebApp: {
     capable: true,
@@ -55,10 +57,13 @@ export const metadata: Metadata = {
     apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
   },
   openGraph: {
-    title: business.name,
-    description: business.shortDescription,
+    title: `${business.name} | Nail Salon in ${business.locationLabel}`,
+    description: business.footerDescription,
     type: "website",
+    siteName: business.name,
+    locale: "en_US",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -79,6 +84,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col">
+        <JsonLd data={salonJsonLd()} />
         <SiteTracker />
         <SiteChrome>
           <main className="flex-1">{children}</main>
